@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora — Работа</title>
+  <style>
+    :root { --accent:#6366f1; --accent2:#22d3ee; --text:#f4f4f5; --text-muted:#a1a1aa; --bg:#06070b; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; cursor:default; caret-color:transparent; }
+    body { opacity: 1; transition: opacity 220ms ease; }
+    body.fade-enter { opacity: 0; }
+    body.fade-leave { opacity: 0; }
+    .page-bg{ position:fixed; inset:0; z-index:-1; background:
+      radial-gradient(900px 520px at 18% 10%, rgba(99,102,241,.16), rgba(0,0,0,0) 62%),
+      radial-gradient(720px 520px at 86% 22%, rgba(34,211,238,.12), rgba(0,0,0,0) 60%),
+      radial-gradient(900px 700px at 50% 95%, rgba(99,102,241,.10), rgba(0,0,0,0) 66%),
+      linear-gradient(180deg, rgba(255,255,255,.02) 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,.35) 100%),
+      #05060a; }
+    .page-bg::before{ content:""; position:absolute; inset:0; background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0, rgba(255,255,255,.018) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 7px);
+      opacity:.12; mix-blend-mode:overlay; pointer-events:none; }
+    .page-bg::after{ content:""; position:absolute; inset:0; background:
+      radial-gradient(1200px 680px at 50% 0%, rgba(0,0,0,.15), rgba(0,0,0,.78) 78%),
+      radial-gradient(900px 520px at 50% 100%, rgba(0,0,0,.35), rgba(0,0,0,.88) 80%); pointer-events:none; }
+    .corner-brand{ position:fixed; top:14px; left:14px; z-index:20; display:inline-flex; flex-direction:column; align-items:center; gap:.35rem; user-select:none; }
+    .corner-brand img{ width:28px; height:28px; display:block; filter:drop-shadow(0 10px 18px rgba(99,102,241,.22)); }
+    .corner-brand span{ font-size:.78rem; font-weight:700; letter-spacing:-.01em; line-height:1; color:var(--text); text-shadow:0 8px 18px rgba(0,0,0,.55); }
+    .top-nav{ position:fixed; top:14px; right:14px; z-index:20; display:inline-flex; flex-wrap:wrap; gap:.5rem; user-select:none; }
+    .top-nav a{ display:inline-flex; align-items:center; justify-content:center; padding:.45rem .7rem; border-radius:999px; text-decoration:none; font-size:.8rem; font-weight:700; letter-spacing:-.01em; color:var(--text);
+      border:1px solid rgba(99,102,241,.18); background:rgba(99,102,241,.08); transition:background .15s,border-color .15s,transform .15s; }
+    .top-nav a:hover{ background:rgba(99,102,241,.14); border-color:rgba(99,102,241,.28); }
+    .top-nav a:active{ transform:translateY(1px); }
+    .wrap{ max-width:72rem; margin:0 auto; padding:6rem 1rem 3rem; }
+    .brand-title{ display:flex; align-items:center; justify-content:center; gap:.1rem; margin:0 0 1.25rem; text-align:center; }
+    .brand-title-mark{ width:56px; height:56px; flex:0 0 auto; display:block; filter:drop-shadow(0 10px 22px rgba(99,102,241,.25)); }
+    .brand-title-text{ font-size:2.25rem; line-height:1.05; letter-spacing:-.03em; font-weight:800; margin:0; color:var(--text); }
+    @media (min-width:768px){ .brand-title-text{ font-size:3rem; } .brand-title-mark{ width:64px; height:64px; } }
+    .section { padding: 1.4rem 0; }
+
+    .big-head {
+      margin: 1.25rem 0 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      text-transform: uppercase;
+      font-size: 2.4rem;
+      max-width: 56rem;
+    }
+    @media (min-width: 900px) { .big-head { font-size: 3.4rem; } }
+    .big-head .accent {
+      background: linear-gradient(90deg, rgba(99,102,241,0.95), rgba(34,211,238,0.95));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .card {
+      border-radius: 1.15rem;
+      padding: 1.25rem 1.25rem;
+      background: rgba(10, 12, 18, 0.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .card p { margin: 0.75rem 0 0; color: rgba(244,244,245,0.9); }
+    .muted { color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .card-accent {
+      background:
+        radial-gradient(700px 320px at 20% 20%, rgba(34,211,238,0.20), rgba(0,0,0,0) 60%),
+        radial-gradient(700px 320px at 80% 80%, rgba(99,102,241,0.22), rgba(0,0,0,0) 62%),
+        rgba(99, 102, 241, 0.16);
+      border-color: rgba(99,102,241,0.28);
+    }
+
+    .offer {
+      display: grid;
+      gap: 1.2rem;
+      align-items: start;
+      margin-top: 0.75rem;
+    }
+    @media (min-width: 980px) { .offer { grid-template-columns: 1fr 1.25fr; gap: 2rem; } }
+
+    .num-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    @media (min-width: 980px) { .num-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    .num-grid::after {
+      content: "";
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      width: 180px;
+      height: 140px;
+      background: repeating-linear-gradient(135deg, rgba(99,102,241,0.38) 0 6px, rgba(0,0,0,0) 6px 14px);
+      border-radius: 1rem;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .num-card {
+      border-radius: 1.15rem;
+      background: rgba(10, 12, 18, 0.35);
+      border: 1px solid rgba(99,102,241,0.22);
+      padding: 0.95rem;
+      min-height: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+    .num-card b {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      color: rgba(34,211,238,0.9);
+      margin-bottom: 0.35rem;
+    }
+    .num-card p {
+      margin: 0;
+      color: rgba(244,244,245,0.9);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .num-card span {
+      display: block;
+      margin-top: 0.35rem;
+      color: rgba(161,161,170,0.95);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .big-quote {
+      margin-top: 2rem;
+      padding: 2rem 0 0.5rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      color: rgba(244,244,245,0.95);
+      max-width: 64rem;
+    }
+    @media (min-width: 980px) { .big-quote { font-size: 2.35rem; } }
+    .underline { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.12em; }
+    .tag {
+      display: inline-block;
+      padding: 0.02em 0.25em;
+      border-radius: 0.22em;
+      background: rgba(99,102,241,0.18);
+      border: 1px solid rgba(99,102,241,0.32);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="corner-brand" aria-label="Nexora">
+    <img src="./nexora-logo.svg?v=1" alt="Nexora">
+    <span>Nexora</span>
+  </div>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="./about.html">О нас</a>
+    <a href="./work.html">Работа</a>
+    <a href="./vacancy.html">Главна</a>
+    <a href="./reviews.html">Отзыв</a>
+  </nav>
+  <main class="wrap">
+    <div class="brand-title" aria-label="Nexora">
+      <img class="brand-title-mark" src="./nexora-logo.svg?v=1" alt="Nexora">
+      <p class="brand-title-text">exora</p>
+    </div>
+
+    <section class="section" aria-label="Заголовок">
+      <div class="big-head">
+        <span class="accent">КАК ЗАРАБАТЫВАТЬ</span><br>
+        И ПРИ ЭТОМ<br>
+        НЕ ТЕРЯТЬ СЕБЯ
+      </div>
+    </section>
+
+    <section class="section grid-2" aria-label="Блоки">
+      <div class="card">
+        <span class="pill">Стриминг</span>
+        <p class="muted" style="margin-top:0.75rem; font-weight:800; color:rgba(244,244,245,0.92);">
+          Когда мир меняется, мы либо бежим от перемен, либо принимаем их.
+        </p>
+        <p class="muted" style="margin-top:0.75rem;">
+          Стриминг — это не просто тренд. Это зеркало времени, в котором отражаются свобода, самовыражение и новые формы заработка.
+          Сегодня, когда старые карьерные шаблоны трещат по швам, стриминг становится не хаотичной альтернативой, а логичным ответом на главный вопрос поколения:
+          как зарабатывать и при этом не терять себя?
+        </p>
+        <p class="muted" style="margin-top:0.75rem;">
+          В традиционной работе ты зависим от расписаний, офисов и начальников. В стриминге — ты сам себе команда: ты решаешь, когда и что делать.
+          Ты определяешь границы того, что хочешь показать, сказать и донести. Это свобода, но не хаос — это управление своей жизнью в реальном времени.
+        </p>
+      </div>
+
+      <div style="display:grid; gap:1.2rem;">
+        <div class="card card-accent">
+          <span class="pill">Это работает?</span>
+          <p class="muted" style="margin-top:0.75rem;">
+            Да.<br>
+            Потому что он строится на доверии. Люди приходят смотреть не «контент», тебя настоящего.
+            Не идеального. Не шаблонного. Тебя — твоим мыслям, эмоциям, юмором, взглядам.
+            Именно эта аутентичность — новая валюта, которая ценится выше всего.
+            Люди больше не верят рекламе, но верят тем, кого ощущают рядом, пусть даже через экран.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="pill">Почему это — серьёзная профессия?</span>
+          <p class="muted" style="margin-top:0.75rem;">
+            Потому что здесь ты строишь личный бренд.<br><br>
+            <b style="color:rgba(244,244,245,0.95);">Ты — это твой проект.</b><br><br>
+            Ты развиваешь навыки: публичные выступления, психологию общения, эмоциональный интеллект, дисциплину, стратегическое мышление.
+            Ты учишься быть гибким, открытым и в то же время сильным. И чем больше ты становишься собой — тем больше тебя ценят.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section offer" aria-label="Что мы предлагаем">
+      <div>
+        <span class="pill">Что мы предлагаем</span>
+        <p class="muted" style="margin-top:0.9rem;">
+          В Nexora мы не просто обучаем стримингу. Мы создаём пространство, где ты не «вдруг» становишься деловым,
+          а чувствуешь себя в чётестной позиции: контент — это не только про заработок, но и про осознанный путь. Твой путь.
+        </p>
+      </div>
+
+      <div class="num-grid" aria-label="Преимущества">
+        <div class="num-card">
+          <b>1</b>
+          <p>Гибкость</p>
+          <span>Возможность работать удалённо из любой точки мира.</span>
+        </div>
+        <div class="num-card">
+          <b>2</b>
+          <p>Уверенность</p>
+          <span>Постоянное внимание новых подписчиков и «зрителей».</span>
+        </div>
+        <div class="num-card">
+          <b>3</b>
+          <p>Креативность</p>
+          <span>Пространство для самовыражения и создания уникального контента.</span>
+        </div>
+        <div class="num-card">
+          <b>4</b>
+          <p>Влияние</p>
+          <span>Возможность влиять на большое количество людей и тренды.</span>
+        </div>
+        <div class="num-card">
+          <b>5</b>
+          <p>Развитие</p>
+          <span>Быстрый профессиональный рост, обучение новым навыкам.</span>
+        </div>
+        <div class="num-card">
+          <b>6</b>
+          <p>Динамичность</p>
+          <span>Каждый день — новые задачи и вызовы.</span>
+        </div>
+        <div class="num-card" style="grid-column: 1 / -1; max-width: 340px;">
+          <b>7</b>
+          <p>Доступ к глобальной аудитории</p>
+          <span>Возможность работать с людьми по всему миру.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Слоган">
+      <div class="big-quote">
+        МЕДИА БЫСТРО РАСТУТ. ПОТОМУ ЧТО МИЛЛИОНЫ ЛЮДЕЙ КАЖДЫЙ ДЕНЬ ИЩУТ, КОМУ МОЖНО <span class="underline">ДОВЕРИТЬСЯ</span>,
+        КОГО МОЖНО <span class="underline">УСЛЫШАТЬ</span>, НА КОГО ХОЧЕТСЯ <span class="underline">СМОТРЕТЬ</span>.<br>
+        И, ВОЗМОЖНО, ИМЕННО ТВОЙ ГОЛОС, <span class="tag">ТВОЯ ЭНЕРГИЯ</span>, ТВОЯ ИСКРЕННОСТЬ — ЭТО ТО, ЧТО КОМУ‑ТО ОЧЕНЬ НУЖНО.
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      document.body.classList.add("fade-enter");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.body.classList.remove("fade-enter");
+        });
+      });
+
+      function shouldHandleLink(a, e) {
+        if (!a || !a.href) return false;
+        if (a.target && a.target !== "_self") return false;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+        if (a.hasAttribute("download")) return false;
+        if (a.getAttribute("href").startsWith("#")) return false;
+        try {
+          var u = new URL(a.href, window.location.href);
+          return u.origin === window.location.origin;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!shouldHandleLink(a, e)) return;
+        var href = a.href;
+        if (href === window.location.href) return;
+        e.preventDefault();
+        document.body.classList.add("fade-leave");
+        setTimeout(function () { window.location.href = href; }, 220);
+      });
+
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) document.body.classList.remove("fade-leave");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora — Отзыв</title>
+  <style>
+    :root { --accent:#6366f1; --text:#f4f4f5; --text-muted:#a1a1aa; --bg:#06070b; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; min-height:100vh; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,sans-serif; line-height:1.6; cursor:default; caret-color:transparent; }
+    body { opacity: 1; transition: opacity 220ms ease; }
+    body.fade-enter { opacity: 0; }
+    body.fade-leave { opacity: 0; }
+    .page-bg{ position:fixed; inset:0; z-index:-1; background:
+      radial-gradient(900px 520px at 18% 10%, rgba(99,102,241,.16), rgba(0,0,0,0) 62%),
+      radial-gradient(720px 520px at 86% 22%, rgba(34,211,238,.12), rgba(0,0,0,0) 60%),
+      radial-gradient(900px 700px at 50% 95%, rgba(99,102,241,.10), rgba(0,0,0,0) 66%),
+      linear-gradient(180deg, rgba(255,255,255,.02) 0%, rgba(0,0,0,0) 42%, rgba(0,0,0,.35) 100%),
+      #05060a; }
+    .page-bg::before{ content:""; position:absolute; inset:0; background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0, rgba(255,255,255,.018) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0, rgba(255,255,255,.012) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 7px);
+      opacity:.12; mix-blend-mode:overlay; pointer-events:none; }
+    .page-bg::after{ content:""; position:absolute; inset:0; background:
+      radial-gradient(1200px 680px at 50% 0%, rgba(0,0,0,.15), rgba(0,0,0,.78) 78%),
+      radial-gradient(900px 520px at 50% 100%, rgba(0,0,0,.35), rgba(0,0,0,.88) 80%); pointer-events:none; }
+    .corner-brand{ position:fixed; top:14px; left:14px; z-index:20; display:inline-flex; flex-direction:column; align-items:center; gap:.35rem; user-select:none; }
+    .corner-brand img{ width:28px; height:28px; display:block; filter:drop-shadow(0 10px 18px rgba(99,102,241,.22)); }
+    .corner-brand span{ font-size:.78rem; font-weight:700; letter-spacing:-.01em; line-height:1; color:var(--text); text-shadow:0 8px 18px rgba(0,0,0,.55); }
+    .top-nav{ position:fixed; top:14px; right:14px; z-index:20; display:inline-flex; flex-wrap:wrap; gap:.5rem; user-select:none; }
+    .top-nav a{ display:inline-flex; align-items:center; justify-content:center; padding:.45rem .7rem; border-radius:999px; text-decoration:none; font-size:.8rem; font-weight:700; letter-spacing:-.01em; color:var(--text);
+      border:1px solid rgba(99,102,241,.18); background:rgba(99,102,241,.08); transition:background .15s,border-color .15s,transform .15s; }
+    .top-nav a:hover{ background:rgba(99,102,241,.14); border-color:rgba(99,102,241,.28); }
+    .top-nav a:active{ transform:translateY(1px); }
+    .wrap{ max-width:72rem; margin:0 auto; padding:6rem 1rem 3rem; }
+    .brand-title{ display:flex; align-items:center; justify-content:center; gap:.1rem; margin:0 0 1.25rem; text-align:center; }
+    .brand-title-mark{ width:56px; height:56px; flex:0 0 auto; display:block; filter:drop-shadow(0 10px 22px rgba(99,102,241,.25)); }
+    .brand-title-text{ font-size:2.25rem; line-height:1.05; letter-spacing:-.03em; font-weight:800; margin:0; color:var(--text); }
+    @media (min-width:768px){ .brand-title-text{ font-size:3rem; } .brand-title-mark{ width:64px; height:64px; } }
+    h1{ margin:0 0 1rem; font-size:1.75rem; letter-spacing:-.03em; }
+    .card{ border-radius:1.15rem; padding:1.25rem; background:rgba(10,12,18,.35); border:1px solid rgba(255,255,255,0.10); box-shadow:0 18px 44px rgba(0,0,0,0.28); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+    .card p{ margin:0 0 .75rem; color:var(--text-muted); }
+    input, textarea { width:100%; padding:.6rem .75rem; border-radius:.75rem; border:1px solid rgba(39,39,42,.6); background:rgba(10,12,18,.45); color:var(--text); font:inherit; caret-color:auto; }
+    textarea { min-height:120px; resize:vertical; }
+    label { display:block; margin:.9rem 0 .35rem; color:var(--text-muted); font-size:.9rem; }
+    button { margin-top:1rem; padding:.7rem 1rem; border-radius:.9rem; border:1px solid rgba(99,102,241,.28); background:rgba(99,102,241,.18); color:var(--text); font-weight:800; cursor:pointer; }
+    button:hover { background:rgba(99,102,241,.24); }
+
+    .reviews-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    @media (min-width: 980px){
+      .reviews-grid{ grid-template-columns: 1fr 1fr; }
+    }
+    .review{
+      border-radius: 1.15rem;
+      background: rgba(10,12,18,.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+      padding: 1.05rem 1.05rem;
+      overflow: hidden;
+    }
+    .review-head{
+      display:flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .review-name{
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: rgba(244,244,245,0.95);
+    }
+    .review-text{ margin:0; color: rgba(161,161,170,0.95); line-height: 1.55; }
+    .reviews-actions{
+      display:flex;
+      gap: 0.75rem;
+      align-items:center;
+      justify-content:center;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .ghost{
+      border-color: rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.18);
+    }
+    .ghost:hover{ background: rgba(0,0,0,0.26); }
+
+    .modal-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 50;
+    }
+    .modal-overlay.open{ display: flex; }
+    .modal{
+      width: min(34rem, 100%);
+      border-radius: 1.25rem;
+      background: rgba(10,12,18,0.55);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 22px 70px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+    .modal-header{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .modal-title{
+      margin:0;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: rgba(244,244,245,0.96);
+    }
+    .icon-btn{
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.18);
+      color: rgba(244,244,245,0.95);
+      border-radius: 0.9rem;
+      padding: 0.45rem 0.65rem;
+      cursor: pointer;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .icon-btn:hover{ background: rgba(0,0,0,0.26); }
+    .modal-body{ padding: 1rem 1.1rem 1.1rem; }
+    .modal-body p{ margin: 0 0 0.9rem; color: rgba(161,161,170,0.95); }
+    .modal-body label{ margin-top: 0.75rem; }
+    .modal-actions{
+      display:flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+    .danger{ border-color: rgba(255,255,255,0.14); background: rgba(0,0,0,0.18); }
+    .danger:hover{ background: rgba(0,0,0,0.26); }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="corner-brand" aria-label="Nexora">
+    <img src="./nexora-logo.svg?v=1" alt="Nexora">
+    <span>Nexora</span>
+  </div>
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="./about.html">О нас</a>
+    <a href="./work.html">Работа</a>
+    <a href="./vacancy.html">Главна</a>
+    <a href="./reviews.html">Отзыв</a>
+  </nav>
+  <main class="wrap">
+    <div class="brand-title" aria-label="Nexora">
+      <img class="brand-title-mark" src="./nexora-logo.svg?v=1" alt="Nexora">
+      <p class="brand-title-text">exora</p>
+    </div>
+    <h1>Отзывы</h1>
+
+    <div id="reviews" class="reviews-grid" aria-label="Список отзывов"></div>
+    <div class="reviews-actions">
+      <button id="btn-more" type="button">Показать ещё</button>
+      <button id="btn-all" class="ghost" type="button">Показать все 137</button>
+      <button id="btn-leave" class="ghost" type="button">Оставить отзыв</button>
+    </div>
+  </main>
+  <div id="modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Оставить отзыв</h2>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="leave-form">
+          <label for="leave-name">Имя</label>
+          <input id="leave-name" name="name" required autocomplete="name" maxlength="40" style="caret-color:auto;">
+          <label for="leave-text">Отзыв</label>
+          <textarea id="leave-text" name="text" required maxlength="600" style="caret-color:auto;"></textarea>
+          <div class="modal-actions">
+            <button type="button" class="danger" id="modal-cancel">Отмена</button>
+            <button type="submit">Отправить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      document.body.classList.add("fade-enter");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.body.classList.remove("fade-enter");
+        });
+      });
+
+      var FEMALE_TOTAL = 100;
+      var MALE_TOTAL = 37;
+      var TOTAL = FEMALE_TOTAL + MALE_TOTAL;
+      var PAGE = 12;
+      var INITIAL = 5;
+
+      var femaleNames = [
+        "Анна","Мария","Елена","Ольга","София","Виктория","Дарья","Алина","Полина","Ксения","Наталья","Ирина","Татьяна","Юлия","Екатерина","Александра",
+        "Анастасия","Вероника","Валерия","Кристина","Арина","Милана","Ульяна","Диана","Василиса","Ника","Лилия","Марина","Светлана","Людмила"
+      ];
+      var maleNames = [
+        "Дмитрий","Алексей","Игорь","Сергей","Никита","Максим","Артём","Павел","Кирилл","Роман","Андрей","Михаил","Владислав","Егор","Илья","Денис",
+        "Виктор","Антон","Глеб","Олег","Станислав","Ярослав","Тимур","Фёдор","Константин","Георгий","Матвей","Лев"
+      ];
+      var tags = ["Старт","Упаковка","Контент","Стратегия","Монтаж","Аналитика","Продвижение","Мотивация","Команда","Поддержка"];
+      var openersF = [
+        "Я пришла без опыта и сомневалась, но мне разложили всё по шагам.",
+        "Я долго откладывала, пока не поняла, что мне нужен понятный план.",
+        "Я сначала переживала, что не справлюсь, но меня спокойно провели через старт.",
+        "Я устала от хаоса и решила попробовать — здесь сразу появилось ощущение системы.",
+        "Я наконец перестала прыгать между идеями — появился фокус и ясность."
+      ];
+      var openersM = [
+        "Я пришёл без опыта и сомневался, но мне разложили всё по шагам.",
+        "Я долго откладывал, пока не понял, что мне нужен понятный план.",
+        "Я сначала переживал, что не справлюсь, но меня спокойно провели через старт.",
+        "Я устал от хаоса и решил попробовать — здесь сразу появилась система.",
+        "Я наконец перестал прыгать между идеями — появился фокус и ясность."
+      ];
+      var middles = [
+        "Мы разобрали позиционирование, оформили профиль и собрали контент-план с чек-листами.",
+        "Мне помогли выстроить структуру эфиров, темы и привычку регулярно выходить в эфир.",
+        "Я научилась(лся) держать темп без выгорания и разговаривать с аудиторией увереннее.",
+        "С аналитикой стало проще: я вижу, что работает, и не трачу время на лишнее.",
+        "Очень помогло ревью: получаю конкретные правки и сразу понимаю, что менять."
+      ];
+      var closersF = [
+        "За месяц у меня выросла вовлечённость, и стало легче вести эфиры.",
+        "У меня появились первые стабильные результаты и уверенность, что я на своём месте.",
+        "Я стала получать больше живого отклика и наконец чувствую прогресс.",
+        "Сейчас я делаю контент спокойнее и качественнее — без гонки.",
+        "Я рекомендую Nexora тем, кто хочет рост без хаоса."
+      ];
+      var closersM = [
+        "За месяц у меня выросла вовлечённость, и стало легче вести эфиры.",
+        "У меня появились первые стабильные результаты и уверенность, что я на своём месте.",
+        "Я стал получать больше живого отклика и наконец чувствую прогресс.",
+        "Сейчас я делаю контент спокойнее и качественнее — без гонки.",
+        "Я рекомендую Nexora тем, кто хочет рост без хаоса."
+      ];
+
+      function normalizeFirstPerson(s, isFemale) {
+        return s.replace("Я научилась(лся)", isFemale ? "Я научилась" : "Я научился");
+      }
+
+      function makeReview(i, isFemale) {
+        var name = isFemale ? femaleNames[i % femaleNames.length] : maleNames[i % maleNames.length];
+        var tag = tags[i % tags.length];
+        var opener = isFemale ? openersF[i % openersF.length] : openersM[i % openersM.length];
+        var middle = middles[(i * 3) % middles.length];
+        var closer = isFemale ? closersF[(i * 5) % closersF.length] : closersM[(i * 5) % closersM.length];
+        var text = [opener, normalizeFirstPerson(middle, isFemale), closer].join(" ");
+        return { name: name, tag: tag, text: text };
+      }
+
+      var data = [];
+      for (var i = 0; i < FEMALE_TOTAL; i++) data.push(makeReview(i, true));
+      for (var j = 0; j < MALE_TOTAL; j++) data.push(makeReview(j + FEMALE_TOTAL, false));
+
+      // Deterministic shuffle so female/male reviews are mixed,
+      // but order is stable across reloads.
+      function mulberry32(seed) {
+        return function () {
+          var t = seed += 0x6D2B79F5;
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      var rand = mulberry32(137);
+      for (var k = data.length - 1; k > 0; k--) {
+        var rIdx = Math.floor(rand() * (k + 1));
+        var tmp = data[k];
+        data[k] = data[rIdx];
+        data[rIdx] = tmp;
+      }
+
+      var root = document.getElementById("reviews");
+      var btnMore = document.getElementById("btn-more");
+      var btnAll = document.getElementById("btn-all");
+      var btnLeave = document.getElementById("btn-leave");
+      var shown = 0;
+      var modal = document.getElementById("modal");
+      var modalClose = document.getElementById("modal-close");
+      var modalCancel = document.getElementById("modal-cancel");
+      var leaveForm = document.getElementById("leave-form");
+      var leaveName = document.getElementById("leave-name");
+      var leaveText = document.getElementById("leave-text");
+      var lastFocus = null;
+
+      function escapeHtml(s) {
+        var div = document.createElement("div");
+        div.textContent = s;
+        return div.innerHTML;
+      }
+
+      function renderNext(n) {
+        // Drop expired temp reviews before rendering
+        var now = Date.now();
+        for (var x = data.length - 1; x >= 0; x--) {
+          if (data[x] && data[x].expiresAt && data[x].expiresAt <= now) data.splice(x, 1);
+        }
+
+        var end = Math.min(shown + n, data.length);
+        for (var i = shown; i < end; i++) {
+          var r = data[i];
+          var el = document.createElement("div");
+          el.className = "review";
+          if (r && r.id) el.setAttribute("data-review-id", r.id);
+          el.innerHTML =
+            '<div class="review-head">' +
+              '<div class="review-name">' + escapeHtml(r.name) + '</div>' +
+            '</div>' +
+            '<p class="review-text">«' + escapeHtml(r.text) + '»</p>';
+          root.appendChild(el);
+        }
+        shown = end;
+        if (shown >= data.length) {
+          btnMore.style.display = "none";
+          btnAll.style.display = "none";
+        }
+      }
+
+      btnMore.addEventListener("click", function () { renderNext(PAGE); });
+      btnAll.addEventListener("click", function () { renderNext(9999); });
+
+      function openModal() {
+        lastFocus = document.activeElement;
+        modal.classList.add("open");
+        leaveName.value = "";
+        leaveText.value = "";
+        setTimeout(function () { leaveName.focus(); }, 0);
+      }
+      function closeModal() {
+        modal.classList.remove("open");
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      btnLeave.addEventListener("click", openModal);
+      modalClose.addEventListener("click", closeModal);
+      modalCancel.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+      });
+
+      leaveForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = (leaveName.value || "").trim();
+        var text = (leaveText.value || "").trim();
+        if (!name || !text) return;
+
+        var id = "tmp_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+        var newReview = { id: id, name: name, tag: "Новый", text: "Я оставляю отзыв: " + text, expiresAt: Date.now() + 120000 };
+        data.unshift(newReview);
+        TOTAL += 1;
+
+        // Re-render: clear and show first 5 again
+        root.innerHTML = "";
+        shown = 0;
+        renderNext(INITIAL);
+        // Keep buttons visible
+        btnMore.style.display = "";
+        btnAll.style.display = "";
+
+        // Auto-remove after 2 minutes
+        setTimeout(function () {
+          for (var idx = data.length - 1; idx >= 0; idx--) {
+            if (data[idx] && data[idx].id === id) data.splice(idx, 1);
+          }
+          var el = root.querySelector('[data-review-id=\"' + id + '\"]');
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 120000);
+
+        closeModal();
+      });
+
+      renderNext(INITIAL);
+
+      function shouldHandleLink(a, e) {
+        if (!a || !a.href) return false;
+        if (a.target && a.target !== "_self") return false;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+        if (a.hasAttribute("download")) return false;
+        if (a.getAttribute("href").startsWith("#")) return false;
+        try {
+          var u = new URL(a.href, window.location.href);
+          return u.origin === window.location.origin;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!shouldHandleLink(a, e)) return;
+        var href = a.href;
+        if (href === window.location.href) return;
+        e.preventDefault();
+        document.body.classList.add("fade-leave");
+        setTimeout(function () { window.location.href = href; }, 220);
+      });
+
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) document.body.classList.remove("fade-leave");
+      });
+    })();
+  </script>
+</body>
+</html>

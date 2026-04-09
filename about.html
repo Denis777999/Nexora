@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora — О нас</title>
+  <style>
+    :root {
+      --accent: #6366f1;
+      --accent2: #22d3ee;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --bg: #06070b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      cursor: default;
+      caret-color: transparent;
+    }
+    body {
+      opacity: 1;
+      transition: opacity 220ms ease;
+    }
+    body.fade-enter { opacity: 0; }
+    body.fade-leave { opacity: 0; }
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(900px 520px at 18% 10%, rgba(99, 102, 241, 0.16), rgba(0, 0, 0, 0) 62%),
+        radial-gradient(720px 520px at 86% 22%, rgba(34, 211, 238, 0.12), rgba(0, 0, 0, 0) 60%),
+        radial-gradient(900px 700px at 50% 95%, rgba(99, 102, 241, 0.10), rgba(0, 0, 0, 0) 66%),
+        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.0) 42%, rgba(0,0,0,0.35) 100%),
+        #05060a;
+    }
+    .page-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 6px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0, rgba(255,255,255,0.012) 1px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 7px);
+      opacity: 0.12;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1200px 680px at 50% 0%, rgba(0,0,0,0.15), rgba(0,0,0,0.78) 78%),
+        radial-gradient(900px 520px at 50% 100%, rgba(0,0,0,0.35), rgba(0,0,0,0.88) 80%);
+      pointer-events: none;
+    }
+    .corner-brand {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      z-index: 20;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      user-select: none;
+    }
+    .corner-brand img {
+      width: 28px;
+      height: 28px;
+      display: block;
+      filter: drop-shadow(0 10px 18px rgba(99, 102, 241, 0.22));
+    }
+    .corner-brand span {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      color: var(--text);
+      text-shadow: 0 8px 18px rgba(0,0,0,0.55);
+    }
+    .top-nav {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      user-select: none;
+    }
+    .top-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      background: rgba(99, 102, 241, 0.08);
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .top-nav a:hover {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.28);
+    }
+    .top-nav a:active { transform: translateY(1px); }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 6rem 1rem 3rem; }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.1rem;
+      margin: 0 0 1.25rem;
+      text-align: center;
+    }
+    .brand-title-mark {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      display: block;
+      filter: drop-shadow(0 10px 22px rgba(99, 102, 241, 0.25));
+    }
+    .brand-title-text {
+      font-size: 2.25rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin: 0;
+    }
+    @media (min-width: 768px) {
+      .brand-title-text { font-size: 3rem; }
+      .brand-title-mark { width: 64px; height: 64px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.22);
+      background: rgba(99, 102, 241, 0.08);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .section { padding: 2.25rem 0; }
+
+    .hero-grid {
+      display: grid;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+
+    .big-title {
+      margin: 1.2rem 0 0;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 0.92;
+      font-size: 3.1rem;
+      text-transform: uppercase;
+      color: rgba(244,244,245,0.95);
+      text-shadow: 0 20px 60px rgba(99,102,241,0.18);
+    }
+    @media (min-width: 980px) { .big-title { font-size: 4.25rem; } }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 2.25rem;
+      margin-top: 1.25rem;
+      padding-left: 0.25rem;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(99,102,241,0.22), rgba(255,255,255,0.03));
+      border-radius: 2px;
+      opacity: 0.35;
+    }
+    .tl-item {
+      position: relative;
+      display: grid;
+      gap: 1rem;
+      padding-left: 3.25rem;
+    }
+    .tl-year {
+      position: absolute;
+      left: 0;
+      top: -0.15rem;
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+    .tl-card {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (max-width: 720px) { .tl-card { grid-template-columns: 1fr; } }
+    .shot {
+      width: 168px;
+      height: 108px;
+      border-radius: 1rem;
+      background:
+        radial-gradient(140px 90px at 30% 25%, rgba(99,102,241,0.42), rgba(0,0,0,0) 70%),
+        radial-gradient(160px 110px at 75% 70%, rgba(34,211,238,0.30), rgba(0,0,0,0) 74%),
+        linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.45)),
+        rgba(10,12,18,0.42);
+      border: 1px solid rgba(99,102,241,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot.s2 {
+      background:
+        radial-gradient(160px 110px at 40% 30%, rgba(34,211,238,0.32), rgba(0,0,0,0) 74%),
+        radial-gradient(180px 120px at 70% 70%, rgba(99,102,241,0.32), rgba(0,0,0,0) 76%),
+        linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.45)),
+        rgba(10,12,18,0.42);
+    }
+    .shot.s3 {
+      background:
+        radial-gradient(160px 110px at 30% 30%, rgba(99,102,241,0.34), rgba(0,0,0,0) 74%),
+        radial-gradient(180px 120px at 70% 70%, rgba(34,211,238,0.24), rgba(0,0,0,0) 76%),
+        linear-gradient(135deg, rgba(255,255,255,0.07), rgba(0,0,0,0.45)),
+        rgba(10,12,18,0.42);
+    }
+    .tl-text {
+      margin: 0;
+      color: rgba(244,244,245,0.92);
+      max-width: 44rem;
+      font-size: 1.02rem;
+      line-height: 1.55;
+    }
+    .tl-text a { color: rgba(34, 211, 238, 0.95); text-decoration: underline; }
+
+    .services-grid {
+      display: grid;
+      gap: 1rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) { .services-grid { grid-template-columns: 0.85fr 1.15fr; gap: 2rem; } }
+    .services-copy {
+      color: rgba(244,244,245,0.88);
+      max-width: 34rem;
+      font-size: 1.02rem;
+    }
+    .svc-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      position: relative;
+    }
+    .svc-cards::after {
+      content: "";
+      position: absolute;
+      right: -12px;
+      bottom: -12px;
+      width: 160px;
+      height: 120px;
+      background: repeating-linear-gradient(135deg, rgba(99, 102, 241, 0.40) 0 6px, rgba(0,0,0,0) 6px 14px);
+      border-radius: 1rem;
+      opacity: 0.6;
+      pointer-events: none;
+      filter: blur(0.1px);
+    }
+    .svc {
+      min-height: 140px;
+      border-radius: 1.1rem;
+      background: rgba(10, 12, 18, 0.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      text-align: center;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+    }
+    .svc b {
+      display: block;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: rgba(34, 211, 238, 0.92);
+      line-height: 1.15;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      align-items: start;
+    }
+    @media (min-width: 980px) { .team-grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+    .person {
+      border-radius: 1.1rem;
+      background: rgba(10, 12, 18, 0.35);
+      border: 1px solid rgba(255,255,255,0.10);
+      padding: 0.9rem;
+      min-height: 210px;
+      display: grid;
+      grid-template-rows: auto auto;
+      gap: 0.75rem;
+    }
+    .avatar {
+      border-radius: 0.95rem;
+      background: rgba(0,0,0,0.18);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.30);
+      overflow: hidden;
+      padding: 0;
+      position: relative;
+      height: 220px;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 0;
+      background: rgba(0,0,0,0.35);
+    }
+    .avatar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.0) 42%, rgba(0,0,0,0.78) 100%);
+      pointer-events: none;
+    }
+    .avatar-label {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      z-index: 1;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 900;
+      color: rgba(244,244,245,0.96);
+      text-shadow: 0 10px 24px rgba(0,0,0,0.7);
+    }
+    .person h3 {
+      margin: 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(244,244,245,0.92);
+    }
+    .person p {
+      margin: 0.35rem 0 0;
+      color: rgba(161,161,170,0.95);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      max-width: none;
+    }
+
+    .big-quote {
+      margin-top: 2.5rem;
+      padding: 2.75rem 0 1.25rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      font-size: 2.05rem;
+      text-transform: uppercase;
+      color: rgba(244,244,245,0.95);
+      max-width: 62rem;
+    }
+    @media (min-width: 980px) { .big-quote { font-size: 2.7rem; } }
+    .accent-red { color: rgba(34, 211, 238, 0.95); }
+    .underline { text-decoration: underline; text-decoration-thickness: 0.12em; text-underline-offset: 0.12em; }
+    .tag {
+      display: inline-block;
+      padding: 0.02em 0.25em;
+      border-radius: 0.22em;
+      background: rgba(99,102,241,0.18);
+      border: 1px solid rgba(99,102,241,0.32);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <div class="corner-brand" aria-label="Nexora">
+    <img src="./nexora-logo.svg?v=1" alt="Nexora">
+    <span>Nexora</span>
+  </div>
+
+  <nav class="top-nav" aria-label="Навигация">
+    <a href="./about.html">О нас</a>
+    <a href="./work.html">Работа</a>
+    <a href="./vacancy.html">Главна</a>
+    <a href="./reviews.html">Отзыв</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="brand-title" aria-label="Nexora">
+      <img class="brand-title-mark" src="./nexora-logo.svg?v=1" alt="Nexora">
+      <p class="brand-title-text">exora</p>
+    </div>
+
+    <section class="section hero-grid" aria-label="О нас">
+      <div>
+        <span class="pill">О нас</span>
+        <h2 class="big-title">DIGITAL<br>AGENCY</h2>
+      </div>
+
+      <div class="timeline" aria-label="История">
+        <div class="tl-item">
+          <div class="tl-year">2019</div>
+          <div class="tl-card">
+            <div class="shot s1">
+              <img src="./about/2019.png" alt="2019">
+            </div>
+            <p class="tl-text">Мы начинали в 2019 году в офлайн режиме, работая с такими ресурсами, как <a href="#" onclick="return false;">Instagram</a>, <a href="#" onclick="return false;">TikTok</a>, <a href="#" onclick="return false;">YouTube</a>, VK и многие другие: продвигали различные аккаунты, предоставляли моделей для рекламы продукта.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2020</div>
+          <div class="tl-card">
+            <div class="shot s2">
+              <img src="./about/2020.png" alt="2020">
+            </div>
+            <p class="tl-text">В 2020-ом году во время пандемии пришлось переквалифицироваться, чтобы выйти полностью на удаленный формат работы и сотрудники не остались без работы и денег.</p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-card">
+            <div class="shot s3">
+              <img src="./about/2024.png" alt="2024">
+            </div>
+            <p class="tl-text">К 2024-ому году мы набрались достаточно опыта в выстраивание удаленного формата, что теперь набираем сотрудников по всему миру.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-grid" aria-label="Услуги">
+      <div>
+        <span class="pill">Услуги</span>
+        <p class="services-copy">Мы готовы полностью взять на себя процесс привлечения клиентов для вашего бизнеса. Это включает работу в интернете, активность в социальных сетях, создание сайта, настройку таргетированной рекламы, офлайн-мероприятия и разработку эффективных текстов, которые продают. В нашей команде есть специалисты, которые имеют практический опыт в каждой из этих областей.</p>
+      </div>
+      <div class="svc-cards" aria-label="Направления">
+        <div class="svc"><b>DIGITAL‑<br>МАРКЕТИНГ</b></div>
+        <div class="svc"><b>СОЦИАЛЬНЫЕ<br>СЕТИ</b></div>
+        <div class="svc"><b>АНАЛИТИКА</b></div>
+        <div class="svc"><b>КРЕАТИВ И<br>ПРОДАКШН</b></div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Команда">
+      <span class="pill">Команда</span>
+      <div class="team-grid">
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/smm.png" alt="SMM-менеджер">
+            <div class="avatar-label">SMM‑менеджер</div>
+          </div>
+          <div>
+            <p>Управляет соцсетями, создаёт контент и выстраивает коммуникацию с аудиторией.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/copywriter.png" alt="Копирайтер">
+            <div class="avatar-label">Копирайтер</div>
+          </div>
+          <div>
+            <p>Пишет продающие тексты, посты, статьи и сценарии для рекламы.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/target.png" alt="Таргетолог">
+            <div class="avatar-label">Таргетолог</div>
+          </div>
+          <div>
+            <p>Настраивает и оптимизирует таргетированную рекламу.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/dev.png" alt="Веб-разработчик">
+            <div class="avatar-label">Веб‑разработчик</div>
+          </div>
+          <div>
+            <p>Создаёт и поддерживает сайты, лендинги и посадочные страницы.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/analyst.png" alt="Аналитик/маркетолог">
+            <div class="avatar-label">Аналитик/маркетолог</div>
+          </div>
+          <div>
+            <p>Собирает и анализирует данные, находит точки роста и формирует гипотезы.</p>
+          </div>
+        </article>
+        <article class="person">
+          <div class="avatar">
+            <img src="./about/team/strategist.png" alt="Digital-стратег">
+            <div class="avatar-label">Digital‑стратег</div>
+          </div>
+          <div>
+            <p>Разрабатывает комплексную стратегию продвижения бренда в digital‑среде.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="big-quote" aria-label="Слоган">
+        МЫ ЗНАЕМ, ЧТО ЗА КАЖДОЙ <span class="accent-red">ЛИЧНОСТЬЮ</span> СТОИТ <span class="underline">БОЛЬШОЙ МИР</span>, КОТОРЫЙ МОЖНО <span class="underline">РАСКРЫТЬ</span> И <span class="underline">ВЫСТРОИТЬ КОНТЕНТ</span>, КОТОРЫЙ ТОЧНО БУДЕТ УСПЕШНО <span class="tag accent-red">РЕАЛИЗОВАН</span> В ПЕРСПЕКТИВЕ И ОЦЕНЕН АУДИТОРИЕЙ
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      document.body.classList.add("fade-enter");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          document.body.classList.remove("fade-enter");
+        });
+      });
+
+      function shouldHandleLink(a, e) {
+        if (!a || !a.href) return false;
+        if (a.target && a.target !== "_self") return false;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false;
+        if (a.hasAttribute("download")) return false;
+        if (a.getAttribute("href").startsWith("#")) return false;
+        try {
+          var u = new URL(a.href, window.location.href);
+          return u.origin === window.location.origin;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!shouldHandleLink(a, e)) return;
+        var href = a.href;
+        if (href === window.location.href) return;
+        e.preventDefault();
+        document.body.classList.add("fade-leave");
+        setTimeout(function () { window.location.href = href; }, 220);
+      });
+
+      window.addEventListener("pageshow", function (e) {
+        if (e.persisted) document.body.classList.remove("fade-leave");
+      });
+    })();
+  </script>
+</body>
+</html>
